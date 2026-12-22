@@ -7,7 +7,7 @@ Research date: 2026-12-21. Scope: components and current options. Company case s
 - **acc.** = page opened on 2026-12-21; the page itself carried no useful date. Other dates are the publication or release date.
 - **repo** = GitHub repository metadata read on 2026-12-21 (licence, last push, latest release).
 - **[S]** = seen only in a search-engine summary; I did not open the page. Treat as a lead.
-- **Vendor claim** = the vendor's own statement, not independently checked.
+- **Vendor claim** = the vendor's own statement, not independently checked. Feature descriptions throughout come from vendor docs or READMEs, so treat them all as vendor claims unless a different source is named.
 - **Inference** = my judgement, not a sourced fact.
 - Fit: **Solo** = one developer; **Small** = roughly 2-15 people with no platform owner; **Platform** = someone owns internal infrastructure full time.
 
@@ -30,7 +30,7 @@ Research date: 2026-12-21. Scope: components and current options. Company case s
 | Linear | [Agents act as delegates](https://linear.app/docs/agents-in-linear) [S]; its own cloud coding agent runs in [configurable sandboxes](https://linear.app/changelog/2026-08-20-coding-environments) (2026-08-20) | Agent platform on [every plan](https://linear.app/pricing.md) (acc.) | [Free, $10, $16 per user, then custom](https://linear.app/pricing.md) (acc.). Coding sessions: [tokens at provider rates plus $0.25 per 20 minutes](https://linear.app/changelog/2026-08-20-coding-environments) (2026-08-20) | Medium: state lives in Linear, exposed by API | Solo, Small |
 | Jira | Lists [Claude, Cursor, Codex, Copilot, MCP agents and a native agent](https://www.atlassian.com/software/jira/dev.md); planning and scaling features are waitlisted (acc.) | Agents in Jira reported [GA in May 2026](https://community.atlassian.com/forums/Jira-articles/Introducing-Agents-in-Jira/ba-p/3194583) [S] | Not checked | High if already standardised on Atlassian | Platform |
 | Slack or Teams mention | Grok Build agents start from [Slack, Teams, Linear, Jira and GitHub under team service accounts](https://cursor.com/changelog) (2026-12-07); Devin takes [chat, tracker, incident and webhook triggers](https://docs.devin.ai/product-guides/automations) (acc.) | Shipping | Agent usage | High: conversation is a poor system of record (inference) | Small |
-| Beads | Git-friendly task graph for agents, used by Gas Town and Gas City ([repo](https://github.com/gastownhall/beads), MIT, pushed 2026-12-22) | Active open source | Free | Low | Solo |
+| Beads | Task store for agents, backed by the Dolt database, used by Gas City ([repo](https://github.com/gastownhall/beads), MIT, pushed 2026-12-22) | Active open source | Free | Low | Solo |
 
 **Build versus buy (inference):** buy the tracker. Build only a readiness gate, such as a label plus a required template, so agents never pick up vague work. Avoid chat as the only record.
 
@@ -66,16 +66,18 @@ Two broader method packs are also active: [BMAD](https://github.com/bmad-code-or
 
 **Terms note:** Anthropic says plan limits [assume ordinary individual usage](https://code.claude.com/docs/en/legal-and-compliance.md), and that developers building products or services should use API keys (acc.). A one-person factory on your own repos appears to sit within plan use, but a shared or high-volume one should budget for API billing (inference; confirm with Anthropic).
 
+Google's current terminal agent is [Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) (2026-05-19), which replaced Gemini CLI for consumer users. I did not check its pricing or licence.
+
 ### Hosted agents
 
-| Option | Current state | Pricing | Watch for | Fit |
-| :- | :- | :- | :- | :- |
-| GitHub Copilot cloud agent | Works on one branch and opens [one pull request per task; Actions-based sessions stop at 59 minutes](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent) (acc.) | [Pro $10, Pro+ $39, Max $100](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing) with metered credits (acc.) | GitHub-hosted repos only. Individual sign-ups were reported [paused on 2026-06-01](https://github.blog/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/) [S]; current status unverified | Solo, Small, Platform |
-| Claude Code cloud sessions | Schedules, API calls and GitHub events can start runs; that trigger feature is a [research preview](https://code.claude.com/docs/en/routines.md) (acc.). [Self-hosted runners](https://code.claude.com/docs/en/self-hosted-environments.md) are public beta on Team and Enterprise (acc.) | Plan usage | Scheduled tasks belong to one person's account and act as that person | Solo, Small |
-| Claude Managed Agents | API-hosted harness and sandbox, [beta](https://platform.claude.com/docs/en/managed-agents/overview) (acc.) | [Tokens plus $0.08 per running session-hour](https://platform.claude.com/docs/en/about-claude/pricing) (acc.) | Claude only; most deployments are not eligible for zero data retention | Small, Platform |
-| Codex Cloud | Runs tasks in [isolated workspaces with reusable environments](https://learn.chatgpt.com/docs/cloud.md) (acc.) | ChatGPT plan or credits | Code Review plus the Linear and GitHub integrations rely on [Codex Cloud (Legacy), which OpenAI plans to deprecate](https://learn.chatgpt.com/docs/environments/cloud-environments) (acc.) | Solo, Small |
-| Grok Build (formerly Cursor) | Cloud agents, [event automations](https://docs.grok.com/build/agents-window/cloud-agent/automations.md) and [self-hosted execution](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted.md), with inference still hosted (acc.) | Cloud agents start at [Premium, $30](https://grok.com/pricing); [third-party models cost extra](https://docs.grok.com/build/agents-window/models-and-pricing.md) (acc.) | Old Cursor plans are legacy. OpenAI model availability is unconfirmed | Small |
-| Devin | Hosted agent, review and [event automations with spend caps and rate limits](https://docs.devin.ai/product-guides/automations) (acc.) | [Free, $20, $200; Teams $80](https://docs.devin.ai/admin/billing/self-serve.md) (acc.). A third party adds [$40 per full Teams seat](https://composio.dev/content/best-ai-software-factories) (2026-11-20) | Jira and Teams integrations are Enterprise-only | Small, Platform |
+| Option | Current state | Pricing | Watch for | Lock-in (inference) | Fit |
+| :- | :- | :- | :- | :- | :- |
+| GitHub Copilot cloud agent | Works on one branch and opens [one pull request per task; Actions-based sessions stop at 59 minutes](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent) (acc.) | [Pro $10, Pro+ $39, Max $100](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing) with metered credits (acc.) | GitHub-hosted repos only. Individual sign-ups were reported [paused on 2026-06-01](https://github.blog/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/) [S]; current status unverified | High: GitHub host | Solo, Small, Platform |
+| Claude Code cloud sessions | Schedules, API calls and GitHub events can start runs; that trigger feature is a [research preview](https://code.claude.com/docs/en/routines.md) (acc.). [Self-hosted runners](https://code.claude.com/docs/en/self-hosted-environments.md) are public beta on Team and Enterprise (acc.) | Plan usage | Scheduled tasks belong to one person's account and act as that person | Medium to high: Claude models, Anthropic control plane | Solo, Small |
+| Claude Managed Agents | API-hosted harness and sandbox, [beta](https://platform.claude.com/docs/en/managed-agents/overview) (acc.) | [Tokens plus $0.08 per running session-hour](https://platform.claude.com/docs/en/about-claude/pricing) (acc.) | Claude only; most deployments are not eligible for zero data retention | High: Claude API | Small, Platform |
+| Codex Cloud | Runs tasks in [isolated workspaces with reusable environments](https://learn.chatgpt.com/docs/cloud.md) (acc.) | ChatGPT plan or credits | Code Review plus the Linear and GitHub integrations rely on [Codex Cloud (Legacy), which OpenAI plans to deprecate](https://learn.chatgpt.com/docs/environments/cloud-environments) (acc.) | High: OpenAI plan and models | Solo, Small |
+| Grok Build (formerly Cursor) | Cloud agents, [event automations](https://docs.grok.com/build/agents-window/cloud-agent/automations.md) and [self-hosted execution](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted.md), with inference still hosted (acc.) | Cloud agents start at [Premium, $30](https://grok.com/pricing); [third-party models cost extra](https://docs.grok.com/build/agents-window/models-and-pricing.md) (acc.) | Old Cursor plans are legacy. OpenAI model availability is unconfirmed | Medium to high: several model vendors, hosted agent loop | Small |
+| Devin | Hosted agent, review and [event automations with spend caps and rate limits](https://docs.devin.ai/product-guides/automations) (acc.) | [Free, $20, $200; Teams $80](https://docs.devin.ai/admin/billing/self-serve.md) (acc.). A third party adds [$40 per full Teams seat](https://composio.dev/content/best-ai-software-factories) (2026-11-20) | Jira and Teams integrations are Enterprise-only | High: hosted agent and sessions | Small, Platform |
 
 **Build versus buy (inference):** do not write an agent loop first. Wrap an existing CLI behind a thin command that takes a task file and returns a branch and a result file. That interface is your protection against vendor change. Move to an SDK only when you need custom tools or your own service.
 
@@ -111,11 +113,11 @@ Anthropic's guidance is that its Bash sandbox alone is [not sufficient for fully
 | Docker Sandboxes | [microVM](https://docs.docker.com/ai/sandboxes/) (acc.) | Release stage not stated in docs | [Local free; cloud default size $0.14 per hour](https://www.docker.com/blog/introducing-cloud-sandboxes/) (2026-09-24). Confirm commercial terms | Medium | Solo, Small |
 | E2B | Hosted sandbox | Established | [$0.000014 per vCPU-second and $0.0000045 per GiB-second; Pro adds $150 per month](https://e2b.dev/pricing) (acc.) | Low to medium | Small, Platform |
 | Vercel Sandbox | Hosted sandbox | Docs updated 2026-12-16 | [$0.128 per active CPU-hour and $0.0212 per provisioned GB-hour](https://vercel.com/docs/sandbox/pricing) (2026-12-16) | Medium | Small |
-| Modal | Hosted sandbox | Established | [$0.00003942 per physical core-second and $0.00000667 per GiB-second](https://modal.com/pricing) (acc.) | Medium | Small, Platform |
+| Modal | Hosted sandbox | Established | [Active billing: $0.00003942 per core-second and $0.00000667 per GiB-second. Fixed billing: $0.00001389 and $0.000005](https://modal.com/pricing) (acc.) | Medium | Small, Platform |
 | Daytona | Hosted sandbox | Hosted service active; [public repo unmaintained since June 2026](https://github.com/daytonaio/daytona) (repo) | [$0.0504 per vCPU-hour and $0.0162 per GiB-hour](https://www.daytona.io/pricing) (acc.) | Medium | Small, Platform |
 | OpenShell | Self-run sandbox, policy and credential layer; [now a CNCF project](https://github.com/ai-openshell/openshell) (repo) | Early: v0.1.13, 2026-12-16, Apache-2.0 | Free | Low | Platform |
 
-These prices are **not directly comparable**. Modal bills physical cores, others bill vCPUs, and vendors differ on active versus allocated time (Vercel bills active CPU). Test your own workload.
+These prices are **not directly comparable**. Modal prices cores while others price vCPUs, Modal offers active or fixed billing, and Vercel bills active CPU. Test your own workload.
 
 **Build versus buy (inference):** a dev container plus CI runner is enough for a solo start. Buy hosted sandboxes when concurrency exceeds your machine. Run your own fleet only for private-network, compliance or special-hardware needs.
 
@@ -159,7 +161,7 @@ These prices are **not directly comparable**. Modal bills physical cores, others
 | Protected main plus required checks | The basic merge gate | Mature; plan limits above | Low to medium | All |
 | Copilot Agent Merge | Fixes failed workflows, conflicts, review comments and scan alerts. [On all paid Copilot plans; does not auto-enrol pull requests from users or bots without a licence](https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/) (2026-12-15) | Available; I found no GA label | Medium | Solo, Small, Platform |
 | Claude PR Steward and Approvals | Steward pushes fixes and [is designed not to merge](https://code.claude.com/docs/en/claude-ship.md); [Approvals](https://code.claude.com/docs/en/approvals.md) applies a path and risk policy (acc.) | Both public beta, Team and Enterprise only; token-billed | Medium | Small, Platform |
-| Graphite | Stacked pull requests and a stack-aware merge queue; [bought by Cursor](https://graphite.com/blog/graphite-joins-cursor) [S] | Current pricing and post-rebrand plans not verified | Medium | Small |
+| Graphite | Stacked pull requests and a stack-aware merge queue; [bought by Cursor](https://techcrunch.com/2025/12/19/cursor-continues-acquisition-spree-with-graphite-deal) (2025-12-19) | Current pricing and post-rebrand plans not verified | Medium | Small |
 | Vercel Rolling Releases | [Staged traffic with rollback; one project on Pro](https://vercel.com/docs/rolling-releases) (2026-12-10) | Included on Pro and Enterprise | High: Vercel apps only | Solo, Small |
 | Argo Rollouts | Kubernetes canary and blue-green with [metric-driven rollback](https://github.com/argoproj/argo-rollouts) | Active: v1.11.0, 2026-12-09; free | Low on Kubernetes | Platform |
 | LaunchDarkly Release Autopilot | Recommends flags, wraps changes, releases in stages and cleans up. [A person must approve each flag plan](https://launchdarkly.com/docs/home/release-autopilot) (acc.) | [GA reported 2026-11-16](https://launchdarkly.com/blog/release-autopilot-releases-that-run-themselves/) [S]; select plans | Medium to high | Platform |
@@ -174,7 +176,7 @@ These prices are **not directly comparable**. Modal bills physical cores, others
 | :- | :- | :- | :- | :- |
 | Run traces | Claude Code exports [OpenTelemetry metrics and events; traces are beta](https://code.claude.com/docs/en/monitoring-usage.md) (acc.) | Free export; you supply storage | Low | Small, Platform |
 | Trace store | [Langfuse](https://langfuse.com/pricing), now under ClickHouse copyright ([repo](https://github.com/langfuse/langfuse)) | [Free, $29, $199, $2,499 per month; self-host free](https://langfuse.com/pricing) (acc.) | Low | Small, Platform |
-| Trace standard | OpenTelemetry generative-AI conventions | Agent spans still marked [Development](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md) (acc.); expect field changes | Low | Platform |
+| Trace standard | OpenTelemetry generative-AI conventions | First release [v0.1.0, 2026-11-21](https://github.com/open-telemetry/semantic-conventions-genai/releases/tag/v0.1.0); pre-1.0, so expect field changes | Low | Platform |
 | Per-run caps | Claude Code [dollar and turn limits](https://code.claude.com/docs/en/cli-reference.md); Agentic Workflows [defaults to 1,000 credits, about $10, per run](https://github.github.com/gh-aw/) (acc.) | Built in; Claude's figure is a client-side estimate | Low | All |
 | Model gateway | [LiteLLM](https://github.com/BerriAI/litellm) (repo, MIT core with separate enterprise code) or a commercial gateway | Active, but see the security note below | Medium | Platform |
 | Credential brokering | OpenShell [injects credentials only for approved endpoints](https://github.com/ai-openshell/openshell) (repo); [Agent Vault in Infisical](https://infisical.com/docs/documentation/platform/agent-vault/overview) uses a similar pattern (acc.) | OpenShell is early | Medium | Small, Platform |
@@ -192,7 +194,7 @@ These prices are **not directly comparable**. Modal bills physical cores, others
 
 | Product | What it offers | Status | Pricing | Lock-in | Fit |
 | :- | :- | :- | :- | :- | :- |
-| Factory | Droid agents across local and cloud. Workstreams is reported as the [successor to Missions, without announced pricing or GA](https://www.startuphub.ai/ai-news/artificial-intelligence/2026/factory-replaces-prompting-with-delegated-agents.md) (2026-12-04) | Commercial | [$0, $20, $100, $200; Teams $60 plus $40 per person; custom](https://factory.com/pricing) (acc.). [Missions need prepaid Extra Usage](https://docs.factory.com/pricing.md) (acc.) | High; bring your own models | Solo, Small, Platform |
+| Factory | Droid agents across local and cloud. Workstreams is reported as the [successor to Missions](https://www.startuphub.ai/ai-news/artificial-intelligence/2026/factory-replaces-prompting-with-delegated-agents.md) (2026-12-04). Factory's [pricing page](https://factory.com/pricing) banners it as a release but names no plan or price for it (acc.) | Commercial | [$0, $20, $100, $200; Teams $60 plus $40 per person; custom](https://factory.com/pricing) (acc.). [Missions need prepaid Extra Usage](https://docs.factory.com/pricing.md) (acc.) | High; bring your own models | Solo, Small, Platform |
 | Warp Factories | [Factory defined as code; supports several agents](https://www.warp.dev/factories) (acc.) | Early access | [$3.50 per agent-hour pay as you go, or $250 per team plus $3.00; compute and inference extra](https://www.warp.dev/pricing) (acc.) | Medium | Small, Platform |
 | Devin | See layer 3 | Commercial | See layer 3 | High | Small, Platform |
 | 8090 Software Factory | [Requirements, blueprints, work orders, tests and feedback](https://docs.8090.ai/) (acc.) | Commercial | No price on the [page I opened](https://www.8090.ai/pricing) (acc.); [$200 per user plus usage](https://rywalker.com/research/8090-software-factory) reported [S] | High | Small, Platform |
@@ -229,7 +231,7 @@ These prices are **not directly comparable**. Modal bills physical cores, others
 
 ## Conflicts and unverified items
 
-- **Workstreams:** The New Stack blocked access, so details rest on one trade article.
+- **Workstreams:** the feature description rests on one trade article (The New Stack blocked access). Factory's site shows it as released, but plan, price and maturity are unclear.
 - **OpenAI models in Grok Build:** secondary reports disagree. The [current model page](https://docs.grok.com/build/agents-window/models-and-pricing.md) names Anthropic, Google and SpaceXSI, and more, but not OpenAI (acc.).
 - **Copilot sign-ups:** I could not confirm whether the June pause on new individual plans has ended.
 - **Warp pricing:** Warp's live page conflicts with a [November comparison](https://composio.dev/content/best-ai-software-factories) (2026-11-20). I used the live page.
